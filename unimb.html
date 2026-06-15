@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UnimbCoin</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#050816;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 10%;
+    background:rgba(0,0,0,.4);
+    backdrop-filter:blur(10px);
+    position:sticky;
+    top:0;
+}
+
+.logo{
+    color:#00e5ff;
+    font-size:1.6rem;
+    font-weight:bold;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    position:relative;
+}
+
+.hero::before{
+    content:'';
+    width:500px;
+    height:500px;
+    background:#00e5ff;
+    position:absolute;
+    border-radius:50%;
+    filter:blur(180px);
+    opacity:.2;
+}
+
+.hero h1{
+    font-size:4rem;
+    z-index:2;
+}
+
+.hero span{
+    color:#00e5ff;
+}
+
+.hero p{
+    max-width:650px;
+    margin:20px auto;
+    z-index:2;
+}
+
+.btn{
+    background:#00e5ff;
+    color:#000;
+    border:none;
+    padding:15px 35px;
+    border-radius:30px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+    z-index:2;
+}
+
+.btn:hover{
+    box-shadow:0 0 25px #00e5ff;
+    transform:translateY(-2px);
+}
+
+/* TOKEN PRICE */
+
+.price-box{
+    margin-top:40px;
+    background:#10172b;
+    padding:20px 40px;
+    border-radius:15px;
+    z-index:2;
+}
+
+.price{
+    font-size:2rem;
+    color:#00e5ff;
+}
+
+/* STATS */
+
+.stats{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    padding:80px 10%;
+}
+
+.card{
+    width:250px;
+    background:#10172b;
+    padding:30px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.card h3{
+    color:#00e5ff;
+}
+
+/* ABOUT */
+
+section{
+    padding:80px 10%;
+}
+
+section h2{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.about{
+    text-align:center;
+    max-width:800px;
+    margin:auto;
+}
+
+/* ROADMAP */
+
+.roadmap-item{
+    background:#10172b;
+    padding:25px;
+    margin:15px auto;
+    max-width:700px;
+    border-radius:15px;
+}
+
+/* FAQ */
+
+.faq-container{
+    max-width:800px;
+    margin:auto;
+}
+
+.faq{
+    background:#10172b;
+    margin-bottom:15px;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.question{
+    padding:20px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.answer{
+    max-height:0;
+    overflow:hidden;
+    transition:.4s;
+    padding:0 20px;
+}
+
+.answer.active{
+    max-height:150px;
+    padding:20px;
+}
+
+/* CTA */
+
+.cta{
+    text-align:center;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#999;
+}
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.5rem;
+}
+
+nav{
+    flex-direction:column;
+    gap:15px;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+    <div class="logo">UNIMBCOIN</div>
+
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#faq">FAQ</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+
+    <h1>Welcome To <span>UnimbCoin</span></h1>
+
+    <p>
+        A next-generation community cryptocurrency designed for rewards,
+        staking, and decentralized innovation.
+    </p>
+
+    <button class="btn">Buy Now</button>
+
+    <div class="price-box">
+        <h3>Live Token Price</h3>
+        <div class="price">$<span id="price">0.000</span></div>
+    </div>
+
+</section>
+
+<section class="stats">
+
+    <div class="card">
+        <h3>1 Billion</h3>
+        <p>Total Supply</p>
+    </div>
+
+    <div class="card">
+        <h3>50%</h3>
+        <p>Community Rewards</p>
+    </div>
+
+    <div class="card">
+        <h3>100K+</h3>
+        <p>Target Holders</p>
+    </div>
+
+</section>
+
+<section id="about">
+
+    <h2>About UnimbCoin</h2>
+
+    <p class="about">
+        UnimbCoin is a decentralized cryptocurrency focused on empowering
+        communities through staking, rewards, and transparent governance.
+    </p>
+
+</section>
+
+<section id="roadmap">
+
+    <h2>Roadmap</h2>
+
+    <div class="roadmap-item">
+        🚀 Website Launch
+    </div>
+
+    <div class="roadmap-item">
+        🚀 Presale Event
+    </div>
+
+    <div class="roadmap-item">
+        🚀 Exchange Listings
+    </div>
+
+    <div class="roadmap-item">
+        🚀 Staking Platform
+    </div>
+
+</section>
+
+<section id="faq">
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="faq-container">
+
+        <div class="faq">
+            <div class="question">
+                What is UnimbCoin?
+            </div>
+            <div class="answer">
+                UnimbCoin is a community-driven cryptocurrency project.
+            </div>
+        </div>
+
+        <div class="faq">
+            <div class="question">
+                How do I buy UnimbCoin?
+            </div>
+            <div class="answer">
+                Connect your wallet and participate in the presale.
+            </div>
+        </div>
+
+        <div class="faq">
+            <div class="question">
+                Will staking be available?
+            </div>
+            <div class="answer">
+                Yes. Staking will be introduced in Phase 4.
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="cta">
+    <h2>Join The Future Of Crypto</h2>
+    <br>
+    <button class="btn">Connect Wallet</button>
+</section>
+
+<footer>
+    © 2026 UnimbCoin. All Rights Reserved.
+</footer>
+
+<script>
+
+/* Animated Price Counter */
+
+const priceElement = document.getElementById("price");
+
+let price = 0;
+
+setInterval(()=>{
+
+    price += Math.random() * 0.01;
+
+    priceElement.textContent =
+    price.toFixed(3);
+
+},1000);
+
+
+/* FAQ Accordion */
+
+const questions =
+document.querySelectorAll(".question");
+
+questions.forEach(question=>{
+
+    question.addEventListener("click",()=>{
+
+        const answer =
+        question.nextElementSibling;
+
+        answer.classList.toggle("active");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
